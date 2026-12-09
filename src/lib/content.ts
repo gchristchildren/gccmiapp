@@ -172,7 +172,7 @@ export const programmes = [
   },
   {
     slug: "masterclass",
-    image: "/photos/pic-08.jpg",
+    image: "/photos/masterclass-banner.jpg",
     metaTitle: "Masterclass: Online Classes for Adults and Parents",
     metaDescription: "GCCMI Masterclass offers affordable online classes for adults: intentional parenting, mental health, business and creative skills. Join live or watch later.",
     faqs: [
