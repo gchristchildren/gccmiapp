@@ -24,6 +24,7 @@ export function SiteFooter() {
             <li><a href={site.donateUrl} target="_blank" rel="noopener noreferrer" className="hover:text-fg">Donate</a></li>
             <li><a href={site.store} target="_blank" rel="noopener noreferrer" className="hover:text-fg">Store</a></li>
             <li><Link href="/instructors" className="hover:text-fg">Our instructors</Link></li>
+            <li><Link href="/testimonial" className="hover:text-fg">Testimonials</Link></li>
           </ul>
         </div>
         <div>
