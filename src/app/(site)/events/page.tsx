@@ -53,7 +53,7 @@ export default async function Events({ searchParams }: { searchParams: Promise<{
           })),
         ]}
       />
-      <PageHero image="/photos/pic-09.jpg" position="center 35%" title="Events" body="Bible Club, Academy, Masterclass, charity outreach and community events." />
+      <PageHero image="/photos/pic-09.jpg" position="center 35%" title="Events" body="Bible Club, Academy, Masterclass, Charity outreach and Community events." />
       <Container className="py-12">
         <nav className="flex flex-wrap gap-2" aria-label="Event categories">
           <Link href="/events" className={chip(!active)}>All</Link>
