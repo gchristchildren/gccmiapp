@@ -16,7 +16,7 @@ export default function Books() {
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Books and store", path: "/books" }])} />
       <PageHero
-        title="Books & store"
+        title="Books & Store"
         body="Bible lessons for your children. Our books are on Amazon, and more is available in our store."
       />
       <Container className="pt-10">
