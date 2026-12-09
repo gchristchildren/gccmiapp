@@ -69,7 +69,7 @@ export const impactAreas = [
 export const programmes = [
   {
     slug: "bible-club",
-    image: "/photos/pic-06.jpg",
+    image: "/photos/bible-club-banner.jpg",
     metaTitle: "Free Online Bible Club for Children",
     metaDescription: "Join GCCMI’s free online Bible Club for Christian children worldwide. Live Zoom classes every Saturday for Kids, Pre-Teens and Teens.",
     faqs: [
