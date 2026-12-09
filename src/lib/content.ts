@@ -96,8 +96,9 @@ export const programmes = [
           "We teach children the Bible online from the comfort of their homes.",
           "We organise Bible Quiz, Easter, Summer and Christmas events for our children.",
           "We host online and offline intentional parenting workshops, seminars, hangouts and conferences.",
-          "We present weekly 3-minute reflective talks with parents online.",
-          "We invite speakers to speak at our Chat Show.",
+          "We support children in underserved communities",
+          "We provide learning resources and outreach materials",
+          "We organise more community and school-based initiatives",
         ],
       },
       {
