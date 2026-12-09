@@ -54,7 +54,7 @@ export const academySubjectsShort = "Maths, English, Coding, Web Design and more
 export const impactStats = [
   { value: "2016", label: "Free online Bible Club running since" },
   { value: "Free", label: "Bible Club for every Christian child worldwide" },
-  { value: "2", label: "Live classes every week (Friday and Saturday)" },
+  { value: "Weekly", label: "Live classes every Saturday (UK time)" },
   { value: "Annual", label: "International parenting conference" },
 ];
 
@@ -71,10 +71,10 @@ export const programmes = [
     slug: "bible-club",
     image: "/photos/pic-06.jpg",
     metaTitle: "Free Online Bible Club for Children",
-    metaDescription: "Join GCCMI’s free online Bible Club for Christian children worldwide. Live Zoom classes every Friday and Saturday for Kids, Pre-Teens and Teens.",
+    metaDescription: "Join GCCMI’s free online Bible Club for Christian children worldwide. Live Zoom classes every Saturday for Kids, Pre-Teens and Teens.",
     faqs: [
       { q: "Is the Bible Club really free?", a: "Yes. GCCMI’s online Bible Club is free for all Christian children worldwide and has been running since 2016." },
-      { q: "When are the Bible Club classes?", a: "Classes run live on Zoom every Friday at 7pm and Saturday at 12pm for any age group, with Saturday 7pm for Kids and Pre-Teens and 8pm for Teens (UK time)." },
+      { q: "When are the Bible Club classes?", a: "Classes run live on Zoom every Saturday (UK time): 12pm for any age group, and 7pm for Kids, Pre-Teens and Teens." },
       { q: "What age groups does Bible Club cover?", a: "Children join one of three age groups: Kids (4–8), Pre-Teens (9–12) or Teens (13–18). Parents choose the right group when registering their child." },
       { q: "How do I join?", a: "Contact us on info@gccmi.co.uk or complete our [enquiries form](/contact)." },
       { q: "What does my child need to join?", a: "A laptop, desktop, iPad or phone with internet, a Bible, a pen and a jotter, and our weekly Bible lesson booklets, which you can [buy here](https://www.amazon.co.uk/stores/GCCM-International/author/B0B2KQKCVL?ref=ap_rdr&shoppingPortalEnabled=true)." },
@@ -84,7 +84,7 @@ export const programmes = [
     registration: "Create a parent account, register your child and choose their age group. Bible Club is free for all Christian children worldwide.",
     highlights: [
       "Free for all Christian children worldwide, running since 2016",
-      "Live classes on Zoom every Friday and Saturday (UK time)",
+      "Live classes on Zoom every Saturday (UK time)",
       "Weekly assignments, memory verses and lesson summaries",
       "Bible Quiz, Easter, Summer and Christmas events",
       "Parent announcements, reminders and attendance tracking",
@@ -103,10 +103,9 @@ export const programmes = [
       {
         title: "Class schedule (UK time)",
         items: [
-          "Friday: 7pm, any age group",
           "Saturday: 12pm, any age group",
           "Saturday: 7pm, Kids and Pre-Teens",
-          "Saturday: 8pm, Teens",
+          "Saturday: 7pm, Teens",
           "Classes are held online on Zoom, so children can join from anywhere in the world.",
         ],
       },
@@ -235,7 +234,7 @@ export const testimonials = [
 export const faqs = [
   {
     q: "Is Bible Club free?",
-    a: "Yes. Our online Bible Club is free for all Christian children worldwide. Classes are on Zoom every Friday and Saturday (UK time).",
+    a: "Yes. Our online Bible Club is free for all Christian children worldwide. Classes are on Zoom every Saturday (UK time).",
   },
   {
     q: "How do I register my child for Bible Club?",
@@ -261,11 +260,10 @@ export const featuredProject = {
 };
 
 const classSlots = [
-  { day: 5, hour: 19, label: "Friday at 7pm" },
   { day: 6, hour: 12, label: "Saturday at 12pm" },
 ];
 
-/** The next regular Bible Club class (Friday 7pm, Saturday 12pm, UK time) and how far away it is. */
+/** The next regular Bible Club class (Saturday 12pm, UK time) and how far away it is. */
 export function nextBibleClub(now = new Date()) {
   const p = Object.fromEntries(
     new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short", hour: "numeric", hourCycle: "h23" })

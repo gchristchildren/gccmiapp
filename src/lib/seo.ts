@@ -137,7 +137,7 @@ export function courseSchema(p: (typeof programmes)[number]) {
       courseMode: "online",
       courseWorkload: p.slug === "bible-club" ? "PT1H" : undefined,
       ...(p.slug === "bible-club"
-        ? { courseSchedule: { "@type": "Schedule", repeatFrequency: "P1W", byDay: ["Friday", "Saturday"] } }
+        ? { courseSchedule: { "@type": "Schedule", repeatFrequency: "P1W", byDay: ["Saturday"] } }
         : {}),
     },
     ...(p.slug === "bible-club"

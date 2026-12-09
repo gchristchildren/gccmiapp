@@ -22,7 +22,7 @@ export default function Policies() {
           <h2 className="text-xl font-bold">About these policies</h2>
           <div className="mt-3 space-y-3 leading-relaxed text-muted">
             <p>
-              GCCMI is a non-profit that runs a free online Bible Club for children (live on Zoom every Friday and Saturday UK time), the GCC
+              GCCMI is a non-profit that runs a free online Bible Club for children (live on Zoom every Saturday UK time), the GCC
               Academy for children, the Masterclass for adults, an annual international parenting conference, events, volunteering
               opportunities and a book store.
             </p>

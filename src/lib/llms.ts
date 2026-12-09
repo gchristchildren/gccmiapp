@@ -10,7 +10,7 @@ const about = [
   "",
   `> ${site.description} Based in Edinburgh, Scotland, serving children and families worldwide.`,
   "",
-  `${site.legalName} is a Christian charity. Its free online Bible Club has run since 2016, with live Zoom classes every Friday and Saturday (UK time).`,
+  `${site.legalName} is a Christian charity. Its free online Bible Club has run since 2016, with live Zoom classes every Saturday (UK time).`,
 ].join("\n");
 
 const pages: [string, string, string][] = [
