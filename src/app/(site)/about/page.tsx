@@ -32,9 +32,12 @@ export default function About() {
                 chat shows and three-minute talks with parents.
               </p>
               <p>
-                We are a non-profit charitable trust that has grown over the past few years, supported by the Joy King
-                Foundation and by parents who believe in us.
+                We are a non-profit charitable trust that has grown over the past few years and to expand our ministry,
+                we are seeking support from churches, Christian organisations, philanthropists, charitable foundations,
+                businesses, community partners, grant-making bodies, and individuals who share our passion for raising a
+                generation of children who know, love, and serve God.
               </p>
+              <p>Your support, whether through donations, sponsorship, partnerships, grants, volunteering, or prayer.</p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href={site.donateUrl} external>Support us</ButtonLink>
