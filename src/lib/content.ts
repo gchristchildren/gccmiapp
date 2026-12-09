@@ -127,7 +127,7 @@ export const programmes = [
   },
   {
     slug: "academy",
-    image: "/photos/academy-banner.jpg",
+    image: "/photos/academy-banner-2.jpg",
     metaTitle: "Online Academy for Children: Maths, Coding and More",
     metaDescription: "GCC Academy is a flexible online programme where children learn Maths, English, Coding, Web Design, Music and more in groups on Zoom.",
     faqs: [
