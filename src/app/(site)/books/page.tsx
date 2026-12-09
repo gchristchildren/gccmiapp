@@ -2,6 +2,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 import { ShoppingBag, BookOpen } from "lucide-react";
 import { ButtonLink, Card, Container, PageHero } from "@/components/ui";
+import Image from "next/image";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -18,7 +19,17 @@ export default function Books() {
         title="Books & store"
         body="Bible lessons for your children. Our books are on Amazon, and more is available in our store."
       />
-      <Container className="grid gap-6 py-16 md:grid-cols-2">
+      <Container className="pt-10">
+        <Image
+          src="/photos/books-banner.jpg"
+          alt="GCCMI weekly Bible lessons books for children, preteens and teens"
+          width={1587}
+          height={593}
+          priority
+          className="h-auto w-full rounded-3xl"
+        />
+      </Container>
+      <Container className="grid gap-6 pb-16 pt-10 md:grid-cols-2">
         <Card className="flex flex-col">
           <span className="grid size-11 place-items-center rounded-2xl bg-brand-soft text-brand">
             <BookOpen className="size-5" />
