@@ -232,6 +232,16 @@ export const testimonials = [
   { quote: "Every Christian family needs this. It’s a community and an opportunity to learn about our Lord Jesus Christ.", name: "Sarah", role: "Parent, Birmingham" },
 ];
 
+export const allTestimonials = [
+  { quote: "GCCMI Bible Club has been a wonderful blessing to my Children’s. I appreciate the team's dedication to teaching them God's Word and nurturing their faith. May God continue to bless this amazing ministry.", name: "Yetunde", role: "Parent, Manchester UK" },
+  { quote: "GCCMI Bible Class has made a wonderful positive impact on our children's Christian growth, helping them build their faith and develop a closer relationship with God. We are truly grateful to Aunty Joy and the entire team for their love, dedication and support in partnering with us to raise our children in a Godly way. May God richly bless you all!", name: "Sandra", role: "Parent, Birmingham UK" },
+  { quote: "The GCCMI Bible Class is really helping my children to knowing and loving God more, socialising with Godly children all over the world, and training them morals and Christ like values.", name: "Busayo", role: "Parent, Nigeria" },
+  { quote: "We are truly grateful for the wonderful Bible lessons our boys attend every Saturday. It has been such a blessing to see them learning more about God, understanding His Word, and growing in their faith.\n\nThe lessons are not only educational but also enjoyable and engaging for the children. We appreciate the love, patience, dedication and effort that the teachers put into teaching and nurturing the children in God's ways.\n\nThank you for creating such a positive environment where our boys can learn, grow and build a strong Christian foundation from a young age.\n\nWe truly appreciate all that you do. May God continue to bless the entire team and give you more grace and wisdom to keep impacting the lives of these young children.", name: "Kemi", role: "Parent, Luton" },
+  { quote: "GCCMI Children’s Bible Class has been a tremendous blessing to our children. They genuinely look forward to every lesson and are always eager to share what they have learned with us. It is especially heartwarming to see how much they enjoy the class and even long to invite other children to join them. Each lesson sparks meaningful conversations at home, giving us opportunities to reflect further and discuss practical ways they can apply God’s Word and grow in their daily lives. We are truly grateful for this wonderful ministry and the positive impact it is having on our children’s spiritual growth. May God continue to bless and strengthen the team!", name: "Damilola Olajire", role: "Parent, Scotland" },
+  { quote: "Our child thoroughly enjoyed the programme and looked forward to every session. We saw positive growth in confidence, learning, and behaviour. The team created a warm, supportive environment where every child felt valued and encouraged. We are grateful for the impact the programme has had on our child's development and would highly recommend it to other families.", name: "Idowu Falodun", role: "Parent, USA" },
+  ...testimonials,
+];
+
 export const faqs = [
   {
     q: "Is Bible Club free?",

@@ -368,6 +368,11 @@ export default async function Home() {
               </Card>
             ))}
           </div>
+          <div className="mt-8 text-center">
+            <ButtonLink href="/testimonial" variant="secondary">
+              Read more
+            </ButtonLink>
+          </div>
         </Container>
       </section>
 
