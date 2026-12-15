@@ -101,9 +101,9 @@ export default async function Home() {
               <p className="mt-3 rounded-2xl bg-surface-2 p-3 text-sm text-muted">
                 🔔 {nextClass.text}
               </p>
-              <div className="mt-3 rounded-full bg-brand px-4 py-2 text-center text-sm font-semibold text-brand-fg">
+              <Link href="/portal" className="mt-3 block rounded-full bg-brand px-4 py-2 text-center text-sm font-semibold text-brand-fg hover:opacity-90">
                 Open parent portal
-              </div>
+              </Link>
             </Card>
             <Card className="float-slower p-4 text-left sm:rotate-2">
               <p className="text-xs font-medium text-muted">Community impact</p>

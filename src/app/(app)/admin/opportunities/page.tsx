@@ -1,5 +1,6 @@
 import { Trash2 } from "lucide-react";
 import { Card } from "@/components/ui";
+import { ConfirmButton } from "@/components/ConfirmButton";
 import { requireAdmin } from "@/lib/auth";
 import { volunteerSkills } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
@@ -66,7 +67,7 @@ export default async function AdminOpportunities({ searchParams }: { searchParam
                 <form action={setOpportunityPublished}><input type="hidden" name="id" value={o.id} /><input type="hidden" name="published" value={o.published ? "0" : "1"} />
                   <button className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold hover:bg-brand-soft">{o.published ? "Close" : "Reopen"}</button></form>
                 <form action={deleteOpportunity}><input type="hidden" name="id" value={o.id} />
-                  <button aria-label="Delete opportunity" className="grid size-8 place-items-center rounded-full border border-line text-muted hover:text-red-600"><Trash2 className="size-4" /></button></form>
+                  <ConfirmButton message={`Delete "${o.title}"? Its sign-ups will be deleted too. This cannot be undone.`} aria-label="Delete opportunity" className="grid size-8 place-items-center rounded-full border border-line text-muted hover:text-red-600"><Trash2 className="size-4" /></ConfirmButton></form>
               </div>
             </div>
             <p className="mt-3"><strong>{joined.length}</strong> signed up{names.length > 0 && <span className="text-muted">: {names.join(", ")}</span>}</p>

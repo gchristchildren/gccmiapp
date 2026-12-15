@@ -37,7 +37,7 @@ export default function About() {
                 businesses, community partners, grant-making bodies, and individuals who share our passion for raising a
                 generation of children who know, love, and serve God.
               </p>
-              <p>Your support, whether through donations, sponsorship, partnerships, grants, volunteering, or prayer.</p>
+              <p>Your support, whether through donations, sponsorship, partnerships, grants, volunteering, or prayer, helps us reach more children and families.</p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href={site.donateUrl} external>Support us</ButtonLink>

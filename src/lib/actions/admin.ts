@@ -48,12 +48,15 @@ export async function createSession(f: FormData) {
 export async function updateSessionContent(f: FormData) {
   const { supabase } = await requireAdmin();
   const id = text(f, "id");
-  await supabase.from("sessions").update({
+  const page = `/admin/sessions/${id}`;
+  const { data, error } = await supabase.from("sessions").update({
     memory_verse: text(f, "memory_verse") || null,
     lesson_summary: text(f, "lesson_summary") || null,
-  }).eq("id", id);
+  }).eq("id", id).select("id");
+  if (error || !data?.length) fail(page, NOT_DONE);
   revalidatePath("/admin", "layout");
   revalidatePath("/portal", "layout");
+  redirect(`${page}?notes=1`);
 }
 
 export async function saveAttendance(f: FormData) {
@@ -223,8 +226,6 @@ export async function updateSession(f: FormData) {
     age_group: group,
     starts_at: ukLocalToIso(text(f, "starts_at")),
     venue: text(f, "venue"),
-    memory_verse: text(f, "memory_verse") || null,
-    lesson_summary: text(f, "lesson_summary") || null,
     published: f.get("published") === "on",
   }).eq("id", id).select("id");
   if (error || !data?.length) fail(page, NOT_DONE);

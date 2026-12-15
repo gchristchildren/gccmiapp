@@ -7,9 +7,9 @@ import { ageGroups, ageLabel, fmtDateTime, isoToUkLocal } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
-export default async function SessionDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; updated?: string; error?: string }> }) {
+export default async function SessionDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; updated?: string; notes?: string; error?: string }> }) {
   const { id } = await params;
-  const { saved, updated, error } = await searchParams;
+  const { saved, updated, notes, error } = await searchParams;
   const { supabase } = await requireAdmin();
   const { data: s } = await supabase.from("sessions").select("*").eq("id", id).single();
   if (!s) notFound();
@@ -31,6 +31,7 @@ export default async function SessionDetail({ params, searchParams }: { params: 
       </div>
       {saved && <p role="status" className="rounded-2xl bg-brand-soft px-4 py-3 text-sm text-brand">Attendance saved.</p>}
       {updated && <p role="status" className="rounded-2xl bg-brand-soft px-4 py-3 text-sm text-brand">Session updated.</p>}
+      {notes && <p role="status" className="rounded-2xl bg-brand-soft px-4 py-3 text-sm text-brand">Lesson notes saved.</p>}
       {error && <p role="alert" className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
 
       <Card>
@@ -69,8 +70,6 @@ export default async function SessionDetail({ params, searchParams }: { params: 
             </label>
             <label className="text-sm font-medium sm:col-span-2">Venue<input name="venue" defaultValue={s.venue} className={input} /></label>
             <label className="text-sm font-medium sm:col-span-2">Zoom link (shown to matching families from 30 minutes before the start)<input name="zoom_url" type="url" defaultValue={link?.zoom_url ?? ""} placeholder="https://zoom.us/j/..." className={input} /></label>
-            <label className="text-sm font-medium sm:col-span-2">Memory verse<input name="memory_verse" defaultValue={s.memory_verse ?? ""} className={input} /></label>
-            <label className="text-sm font-medium sm:col-span-2">Lesson summary<textarea name="lesson_summary" rows={3} defaultValue={s.lesson_summary ?? ""} className={input} /></label>
             <label className="flex items-center gap-3 text-sm sm:col-span-2"><input type="checkbox" name="published" defaultChecked={s.published} className="size-4 accent-[var(--brand)]" /> Visible to parents</label>
             <button className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-fg hover:opacity-90 sm:w-fit">Save changes</button>
           </form>
