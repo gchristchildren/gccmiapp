@@ -85,8 +85,7 @@ export async function createAnnouncement(f: FormData) {
   });
   if (error) fail("/admin/announcements", "Could not post the announcement.");
   if (f.get("send_push") === "on") {
-    // Academy has no enrolment data yet, so it goes to everyone who has reminders on.
-    const target: Audience = rule ? await ruleAudience(supabase, rule) : aud === "bible_club" ? { kind: "bible_club" } : aud === "masterclass" ? { kind: "masterclass" } : { kind: "all" };
+    const target: Audience = rule ? await ruleAudience(supabase, rule) : aud === "bible_club" ? { kind: "bible_club" } : aud === "academy" ? { kind: "academy" } : aud === "masterclass" ? { kind: "masterclass" } : { kind: "all" };
     await notify(supabase, target, { kind: "announcement", title: text(f, "title"), body: text(f, "body").slice(0, 140), url: "/portal/announcements" }, user.id);
   }
   revalidatePath("/admin", "layout");
@@ -203,7 +202,7 @@ export async function sendManualNotification(f: FormData) {
   if (!title || !body) fail("/admin/notifications", "A title and message are required.");
   const url = text(f, "url");
   const audience = text(f, "audience");
-  const target: Audience = audience === "bible_club" ? { kind: "bible_club" } : audience === "masterclass" ? { kind: "masterclass" } : { kind: "all" };
+  const target: Audience = audience === "bible_club" ? { kind: "bible_club" } : audience === "academy" ? { kind: "academy" } : audience === "masterclass" ? { kind: "masterclass" } : { kind: "all" };
   const r = await notify(supabase, target, { kind: "manual", title, body, url: url.startsWith("/") ? url : "/portal" }, user.id);
   revalidatePath("/admin/notifications");
   if (r.skipped) fail("/admin/notifications", "Push isn't configured yet (missing VAPID keys).");

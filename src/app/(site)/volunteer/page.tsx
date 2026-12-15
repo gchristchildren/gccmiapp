@@ -8,7 +8,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 
 export const metadata = pageMeta({
   title: "Volunteer With a Children’s Charity",
-  description: "Give your time and skills to GCC Ministry International. Join our team in teaching, childcare, media, admin, fundraising and more.",
+  description: "Give your time and skills to GCCMI. Join our team in teaching, childcare, media, admin, fundraising and more.",
   path: "/volunteer",
 });
 export const revalidate = 300;

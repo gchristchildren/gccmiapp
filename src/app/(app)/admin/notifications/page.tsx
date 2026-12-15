@@ -48,6 +48,7 @@ export default async function AdminNotifications({ searchParams }: { searchParam
             <select name="audience" className={input}>
               <option value="all">Everyone with reminders on</option>
               <option value="bible_club">Bible Club parents</option>
+              <option value="academy">Academy parents</option>
               <option value="masterclass">Masterclass members</option>
             </select>
           </label>

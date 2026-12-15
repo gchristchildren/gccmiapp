@@ -6,7 +6,7 @@ import { instructorGroups } from "@/lib/instructors";
 
 export const metadata = pageMeta({
   title: "Our Instructors and Team",
-  description: "Meet the Bible Club teachers, Academy instructors and team members who teach children and support families at GCC Ministry International.",
+  description: "Meet the Bible Club teachers, Academy instructors and team members who teach children and support families at GCCMI.",
   path: "/instructors",
 });
 

@@ -21,13 +21,7 @@ export function InstallPrompt() {
     return () => window.removeEventListener("beforeinstallprompt", onPrompt);
   }, []);
 
-  if (!evt) {
-    return (
-      <p className="text-xs text-muted">
-        iPhone: tap Share, then “Add to Home Screen” to install the app and get reminders.
-      </p>
-    );
-  }
+  if (!evt) return null;
   return (
     <button
       type="button"

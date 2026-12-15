@@ -1,4 +1,4 @@
-import { BarChart3, Contact, FileUp, Mail, Trophy, Bell, BellRing, BookOpen, CalendarDays, FileText, GraduationCap, HandHeart, Newspaper, Heart, LayoutDashboard, ListChecks, UserRound, Users } from "lucide-react";
+import { BarChart3, Contact, FileUp, Mail, School, Trophy, Bell, BellRing, BookOpen, CalendarDays, FileText, GraduationCap, HandHeart, Newspaper, Heart, LayoutDashboard, ListChecks, UserRound, Users } from "lucide-react";
 import { AppShell } from "@/components/app/AppShell";
 import { requireAdmin } from "@/lib/auth";
 import { noIndex } from "@/lib/seo";
@@ -17,6 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { href: "/admin/posts", label: "Blog posts", icon: <Newspaper /> },
     { href: "/admin/announcements", label: "Announcements", icon: <Bell /> },
     { href: "/admin/notifications", label: "Push notifications", icon: <BellRing /> },
+    { href: "/admin/academy", label: "Academy", icon: <School /> },
     { href: "/admin/masterclass", label: "Masterclass", icon: <GraduationCap /> },
     { href: "/admin/forms", label: "Consent forms", icon: <FileText /> },
     { href: "/admin/volunteers", label: "Volunteers", icon: <HandHeart /> },

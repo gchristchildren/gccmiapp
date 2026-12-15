@@ -26,6 +26,8 @@ export function PushToggle({ publicKey }: { publicKey: string | null }) {
         return setState(ios && !standalone ? "needs-install" : "unsupported");
       }
       if (Notification.permission === "denied") return setState("denied");
+      // The footer registers the service worker on public pages; register here too so the portal works on its own.
+      await navigator.serviceWorker.register("/sw.js").catch(() => {});
       const reg = await navigator.serviceWorker.getRegistration();
       const sub = await reg?.pushManager.getSubscription();
       setState(sub ? "on" : "off");

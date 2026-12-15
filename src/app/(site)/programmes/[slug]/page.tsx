@@ -74,7 +74,7 @@ export default async function Programme({ params }: { params: Promise<{ slug: st
                 : "Register in the parent portal, or see upcoming events for dates."}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <ButtonLink href={p.slug === "masterclass" ? "/portal/masterclass" : "/portal"}>{p.slug === "masterclass" ? "Register in the portal" : "Parent portal"}</ButtonLink>
+            <ButtonLink href={p.slug === "masterclass" ? "/portal/masterclass" : p.slug === "academy" ? "/portal/academy" : "/portal"}>{p.slug === "bible-club" ? "Parent portal" : "Register in the portal"}</ButtonLink>
             <ButtonLink href="/events" variant="secondary">
               Upcoming events
             </ButtonLink>

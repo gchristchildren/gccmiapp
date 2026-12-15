@@ -8,6 +8,7 @@ export type Audience =
   | { kind: "all" }
   | { kind: "bible_club" } // parents with at least one registered child
   | { kind: "masterclass" } // active Masterclass members
+  | { kind: "academy" } // parents with an Academy registration that isn't cancelled
   | { kind: "profiles"; ids: string[] };
 
 export type PushMessage = {
@@ -40,6 +41,9 @@ export async function subscriptionsFor(db: Db, audience: Audience) {
   } else if (audience.kind === "bible_club") {
     const { data } = await db.from("children").select("parent_id");
     ids = [...new Set((data ?? []).map((c) => c.parent_id))];
+  } else if (audience.kind === "academy") {
+    const { data } = await db.from("academy_registrations").select("parent_id").neq("status", "cancelled");
+    ids = [...new Set((data ?? []).map((r) => r.parent_id))];
   } else if (audience.kind === "masterclass") {
     const { data } = await db.from("masterclass_memberships").select("profile_id").eq("status", "active");
     ids = [...new Set((data ?? []).map((m) => m.profile_id))];

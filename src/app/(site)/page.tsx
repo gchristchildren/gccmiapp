@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: homeTitle,
     description:
-      "GCC Ministry International runs a free online Bible Club for Christian children worldwide, plus Academy, Masterclass and parenting support, from Edinburgh, UK.",
+      "GCCMI runs a free online Bible Club for Christian children worldwide, plus Academy, Masterclass and parenting support, from Edinburgh, UK.",
     path: "/",
   }),
   title: { absolute: homeTitle },
@@ -64,7 +64,7 @@ export default async function Home() {
             {site.legalName}
           </p>
           <h1 className="mx-auto max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-6xl">
-            Welcome to GCC Ministry International
+            Welcome to GCCMI
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-white/85 sm:text-lg">
             Welcome to {site.legalName}, a citadel of first-class learning, with educative, empowering and inspiring

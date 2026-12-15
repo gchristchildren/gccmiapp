@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Blog: Parenting, Faith and Family",
-  description: "News and articles from GCC Ministry International on intentional parenting, raising Christian children and family life.",
+  description: "News and articles from GCCMI on intentional parenting, raising Christian children and family life.",
   path: "/blog",
 });
 // Rendered fresh on each visit so admin edits (posts, events) show immediately.

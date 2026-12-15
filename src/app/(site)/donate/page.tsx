@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Donate to Support Children and Families",
-  description: "Support free Bible Club classes, community outreach and family programmes for children worldwide with a secure donation to GCC Ministry International.",
+  description: "Support free Bible Club classes, community outreach and family programmes for children worldwide with a secure donation to GCCMI.",
   path: "/donate",
 });
 

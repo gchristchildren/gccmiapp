@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Christian Parenting Books and Store",
-  description: "Books and resources from GCC Ministry International to support Christian parenting, children’s faith and family life, available to buy online.",
+  description: "Books and resources from GCCMI to support Christian parenting, children’s faith and family life, available to buy online.",
   path: "/books",
 });
 

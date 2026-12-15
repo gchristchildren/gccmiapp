@@ -28,7 +28,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h3 className="mb-3 text-sm font-semibold">GCC Ministry International</h3>
+          <h3 className="mb-3 text-sm font-semibold">GCCMI</h3>
           <ul className="space-y-2 text-sm text-muted">
             <li><a href={site.mainSite} className="hover:text-fg" target="_blank" rel="noopener noreferrer">Main website: gccmi.co.uk</a></li>
             <li>{site.contact.address.join(", ")}</li>

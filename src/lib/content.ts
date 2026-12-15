@@ -51,6 +51,9 @@ export const coreValues = ["Excellence", "Integrity", "Social Responsibility", "
 
 export const academySubjectsShort = "Maths, English, Coding, Web Design and more";
 
+/** Academy subjects parents can choose. Keep in sync with the check in supabase/migrations/20261215000001_academy_registrations.sql. */
+export const academySubjects = ["Mathematics", "English", "Coding", "Web Design", "Music", "French", "Cooking", "Microsoft Package", "Diction"];
+
 export const impactStats = [
   { value: "2016", label: "Free online Bible Club running since" },
   { value: "Free", label: "Bible Club for every Christian child worldwide" },
@@ -129,15 +132,15 @@ export const programmes = [
     slug: "academy",
     image: "/photos/academy-banner-2.jpg",
     metaTitle: "Online Academy for Children: Maths, Coding and More",
-    metaDescription: "GCC Academy is a flexible online programme where children learn Maths, English, Coding, Web Design, Music and more in groups on Zoom.",
+    metaDescription: "GCCMI Academy is a flexible online programme where children learn Maths, English, Coding, Web Design, Music and more in groups on Zoom.",
     faqs: [
-      { q: "What subjects does GCC Academy teach?", a: "Mathematics, English, Coding, Web Design, Music, French, Cooking, Microsoft Package and Diction." },
+      { q: "What subjects does GCCMI Academy teach?", a: "Mathematics, English, Coding, Web Design, Music, French, Cooking, Microsoft Package and Diction." },
       { q: "How are Academy classes delivered?", a: "All classes are held live on Zoom. Students sign in to the Learning Hub to view previous classes, access resources and submit weekly assignments." },
       { q: "Do children need to be in Bible Club to join the Academy?", a: "No, but the Academy is especially helpful for children in our Bible Club and is designed to complement it." },
       { q: "How do I register for the Academy?", a: "Register for each cohort and the team will be in touch with the details." },
     ],
     name: "Academy",
-    short: "GCC Academy is a flexible, supplementary online training where children learn in groups, from the comfort of their homes.",
+    short: "GCCMI Academy is a flexible, supplementary online training where children learn in groups, from the comfort of their homes.",
     registration: "Register for each cohort and we will be in touch. Students sign in to the Learning Hub to view previous classes, access resources and submit weekly assignments.",
     highlights: [
       "A classical, engaging, flexible and supplementary online programme",
@@ -148,7 +151,7 @@ export const programmes = [
     ],
     sections: [
       {
-        title: "About GCC Academy",
+        title: "About GCCMI Academy",
         items: [
           "Children are curious and energetic, and their energy should be channelled towards something positive, engaging and knowledgeable.",
           "We believe their curiosity is maximised when learning in groups with other children of the same age and core values.",
@@ -157,7 +160,7 @@ export const programmes = [
       },
       {
         title: "Subjects",
-        items: ["Mathematics", "English", "Coding", "Web Design", "Music", "French", "Cooking", "Microsoft Package", "Diction"],
+        items: academySubjects,
       },
       {
         title: "Our objectives",
@@ -181,17 +184,17 @@ export const programmes = [
       { q: "Do I have to attend live?", a: "No. You can join live sessions and answer questions afterwards, or watch the class webinar video later." },
       { q: "How long is each session?", a: "Each session lasts 90 minutes (1 hour 30 minutes): 60 minutes of class and 30 minutes of questions and answers." },
       { q: "How does it work?", a: "Register through the portal, then register for the course you are interested in. You can join the live course sessions, or watch the class webinar video later. Joining live gives you the chance to ask questions after the class." },
-      { q: "Do GCC parents get a discount?", a: "Yes. GCC parents receive discounted fees and further learning facilities." },
+      { q: "Do GCCMI parents get a discount?", a: "Yes. GCCMI parents receive discounted fees and further learning facilities." },
     ],
     name: "Masterclass",
     short: "Online classes created for adults of all skill levels: remote, dynamic, flexible, empowering, affordable and tailored.",
-    registration: "Register and a member of our team will contact you. GCC parents receive discounted fees and further learning facilities.",
+    registration: "Register and a member of our team will contact you. GCCMI parents receive discounted fees and further learning facilities.",
     highlights: [
       "Inspiring and empowering talks with leading industry figures",
       "Workshops, careers advice sessions and creative opportunities",
       "A rolling programme: students can join at any time",
       "Join live sessions, or watch the class webinar video later",
-      "Discounted fees for GCC parents",
+      "Discounted fees for GCCMI parents",
     ],
     sections: [
       {

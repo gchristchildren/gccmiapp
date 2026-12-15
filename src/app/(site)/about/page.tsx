@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "About Us: Our Mission, Values and Story",
-  description: "Learn about GCC Ministry International, an Edinburgh charity running a free online Bible Club since 2016, plus Academy, Masterclass and parenting support.",
+  description: "Learn about GCCMI, an Edinburgh charity running a free online Bible Club since 2016, plus Academy, Masterclass and parenting support.",
   path: "/about",
 });
 

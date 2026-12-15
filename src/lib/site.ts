@@ -4,7 +4,7 @@ export const site = {
   legalName: "Glorious Christian Children Ministry International",
   tagline: "Raising children, strengthening families, serving communities.",
   description:
-    "GCC Ministry International: free online Bible Club, Academy, Masterclass and charity outreach for children, families and communities.",
+    "GCCMI: free online Bible Club, Academy, Masterclass and charity outreach for children, families and communities.",
   // Set NEXT_PUBLIC_SITE_URL once a custom domain is live; until then Vercel's production host is used.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??

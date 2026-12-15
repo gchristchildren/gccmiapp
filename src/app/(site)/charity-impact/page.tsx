@@ -7,7 +7,7 @@ import { impactAreas, impactStats } from "@/lib/content";
 
 export const metadata = pageMeta({
   title: "Charity Impact and Outreach",
-  description: "See how GCC Ministry International serves families through community projects, school support, food donations, outreach programmes and volunteering.",
+  description: "See how GCCMI serves families through community projects, school support, food donations, outreach programmes and volunteering.",
   path: "/charity-impact",
 });
 

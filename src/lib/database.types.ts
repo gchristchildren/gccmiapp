@@ -13,6 +13,8 @@ export type Referee = { name: string; relationship: string; email: string; phone
 
 export type AppRole = "parent" | "volunteer" | "admin";
 
+export type AcademyStatus = "new" | "contacted" | "enrolled" | "cancelled";
+
 export type Database = {
   __InternalSupabase: { PostgrestVersion: "14.18" };
   public: {
@@ -387,6 +389,10 @@ export type Database = {
       course_resources: Table<
         { id: string; course_id: string; title: string; file_url: string; created_at: string },
         { id?: string; course_id: string; title: string; file_url: string; created_at?: string }
+      >;
+      academy_registrations: Table<
+        { id: string; child_id: string; parent_id: string; subjects: string[]; note: string | null; status: AcademyStatus; created_at: string; updated_at: string },
+        { id?: string; child_id: string; parent_id: string; subjects: string[]; note?: string | null; status?: AcademyStatus; created_at?: string; updated_at?: string }
       >;
       masterclass_memberships: Table<
         { id: string; profile_id: string; year: number; status: "pending" | "active" | "cancelled"; created_at: string },
