@@ -4,13 +4,13 @@ import { ConfirmButton } from "@/components/ConfirmButton";
 import { requireAdmin } from "@/lib/auth";
 import { volunteerSkills } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
-import { createOpportunity, deleteOpportunity, setOpportunityPublished } from "@/lib/actions/volunteering";
+import { createOpportunity, deleteOpportunity, setOpportunityPublished, updateOpportunity } from "@/lib/actions/volunteering";
 
 export const metadata = { title: "Volunteer opportunities" };
 export const dynamic = "force-dynamic";
 
-export default async function AdminOpportunities({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  const { error } = await searchParams;
+export default async function AdminOpportunities({ searchParams }: { searchParams: Promise<{ error?: string; updated?: string }> }) {
+  const { error, updated } = await searchParams;
   const { supabase } = await requireAdmin();
   const [{ data: opps }, { data: signups }, { data: profiles }, { data: applicants }, { data: events }] = await Promise.all([
     supabase.from("volunteer_opportunities").select("*").order("created_at", { ascending: false }),
@@ -21,17 +21,23 @@ export default async function AdminOpportunities({ searchParams }: { searchParam
   ]);
   const input = "mt-1 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-sm";
   const overlap = (a: string[], b: string[]) => a.filter((s) => b.includes(s)).length;
+  const formatHint = (
+    <span className="mt-1 block text-xs font-normal text-muted">
+      Tip: put each point on its own line starting with &ldquo;- &rdquo; to make a bullet list, leave an empty line between paragraphs, and wrap words in **two stars** to make them bold.
+    </span>
+  );
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <h1 className="text-2xl font-bold">Volunteer opportunities</h1>
       {error && <p role="alert" className="rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {updated && <p role="status" className="rounded-2xl bg-brand-soft px-4 py-3 text-sm text-brand">Opportunity updated.</p>}
 
       <Card>
         <h2 className="font-bold">Add an opportunity</h2>
         <form action={createOpportunity} className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="text-sm font-medium sm:col-span-2">Role title<input name="title" required className={input} placeholder="Registration desk at the Academy" /></label>
-          <label className="text-sm font-medium sm:col-span-2">Description<textarea name="description" rows={2} className={input} /></label>
+          <label className="text-sm font-medium sm:col-span-2">Description<textarea name="description" rows={5} className={input} />{formatHint}</label>
           <label className="text-sm font-medium">Date (optional)<input name="starts_on" type="date" className={input} /></label>
           <label className="text-sm font-medium">Linked event (optional)
             <select name="event_id" className={input} defaultValue=""><option value="">None</option>{(events ?? []).map((e) => <option key={e.id} value={e.id}>{e.title} · {fmtDate(e.starts_on)}</option>)}</select>
@@ -70,6 +76,28 @@ export default async function AdminOpportunities({ searchParams }: { searchParam
                   <ConfirmButton message={`Delete "${o.title}"? Its sign-ups will be deleted too. This cannot be undone.`} aria-label="Delete opportunity" className="grid size-8 place-items-center rounded-full border border-line text-muted hover:text-red-600"><Trash2 className="size-4" /></ConfirmButton></form>
               </div>
             </div>
+            <details className="mt-3 border-t border-line pt-3">
+              <summary className="cursor-pointer text-sm font-semibold text-brand">Edit</summary>
+              <form action={updateOpportunity} className="mt-4 grid gap-4 sm:grid-cols-2">
+                <input type="hidden" name="id" value={o.id} />
+                <label className="text-sm font-medium sm:col-span-2">Role title<input name="title" required defaultValue={o.title} className={input} /></label>
+                <label className="text-sm font-medium sm:col-span-2">Description<textarea name="description" rows={10} defaultValue={o.description} className={input} />{formatHint}</label>
+                <label className="text-sm font-medium">Date (optional)<input name="starts_on" type="date" defaultValue={o.starts_on ?? ""} className={input} /></label>
+                <label className="text-sm font-medium">Linked event (optional)
+                  <select name="event_id" className={input} defaultValue={o.event_id ?? ""}><option value="">None</option>{(events ?? []).map((e) => <option key={e.id} value={e.id}>{e.title} · {fmtDate(e.starts_on)}</option>)}</select>
+                </label>
+                <fieldset className="sm:col-span-2">
+                  <legend className="text-sm font-medium">Skills needed</legend>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {volunteerSkills.map((s) => (
+                      <label key={s} className="cursor-pointer"><input type="checkbox" name="skills" value={s} defaultChecked={o.skills.includes(s)} className="peer sr-only" />
+                        <span className="inline-block rounded-full border border-line px-4 py-1.5 text-sm peer-checked:border-brand peer-checked:bg-brand peer-checked:text-brand-fg">{s}</span></label>
+                    ))}
+                  </div>
+                </fieldset>
+                <button className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-brand-fg hover:opacity-90 sm:w-fit">Save changes</button>
+              </form>
+            </details>
             <p className="mt-3"><strong>{joined.length}</strong> signed up{names.length > 0 && <span className="text-muted">: {names.join(", ")}</span>}</p>
             {(suggestedMembers.length > 0 || suggestedApplicants.length > 0) && (
               <div className="mt-3 rounded-2xl bg-surface-2 p-3">

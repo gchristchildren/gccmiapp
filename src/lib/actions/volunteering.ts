@@ -60,6 +60,25 @@ export async function createOpportunity(f: FormData) {
   redirect("/admin/opportunities");
 }
 
+export async function updateOpportunity(f: FormData) {
+  const { supabase } = await requireAdmin();
+  const title = text(f, "title");
+  const back = (msg: string): never => redirect(`/admin/opportunities?error=${encodeURIComponent(msg)}`);
+  if (!title) back("A title is required.");
+  const { data, error } = await supabase.from("volunteer_opportunities").update({
+    title,
+    description: text(f, "description"),
+    skills: pickSkills(f),
+    event_id: text(f, "event_id") || null,
+    starts_on: text(f, "starts_on") || null,
+  }).eq("id", text(f, "id")).select("id");
+  if (error || !data?.length) back("That change didn't go through. Please refresh and try again.");
+  revalidatePath("/admin/opportunities");
+  revalidatePath("/volunteer");
+  revalidatePath("/portal/volunteering");
+  redirect("/admin/opportunities?updated=1");
+}
+
 export async function setOpportunityPublished(f: FormData) {
   const { supabase } = await requireAdmin();
   await supabase.from("volunteer_opportunities").update({ published: f.get("published") === "1" }).eq("id", text(f, "id"));
