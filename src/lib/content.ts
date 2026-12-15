@@ -137,11 +137,11 @@ export const programmes = [
       { q: "What subjects does GCCMI Academy teach?", a: "Mathematics, English, Coding, Web Design, Music, French, Cooking, Microsoft Package and Diction." },
       { q: "How are Academy classes delivered?", a: "All classes are held live on Zoom. Students sign in to the Learning Hub to view previous classes, access resources and submit weekly assignments." },
       { q: "Do children need to be in Bible Club to join the Academy?", a: "No, but the Academy is especially helpful for children in our Bible Club and is designed to complement it." },
-      { q: "How do I register for the Academy?", a: "Register for each cohort and the team will be in touch with the details." },
+      { q: "How do I register for the Academy?", a: "Sign in to the [parent portal](/portal/academy), open GCCMI Academy, choose your child and tick the subjects they want. Our team will then contact you with class times and details." },
     ],
     name: "Academy",
     short: "GCCMI Academy is a flexible, supplementary online training where children learn in groups, from the comfort of their homes.",
-    registration: "Register for each cohort and we will be in touch. Students sign in to the Learning Hub to view previous classes, access resources and submit weekly assignments.",
+    registration: "Register in the parent portal: choose your child and the subjects they want, and we will be in touch. Students sign in to the Learning Hub to view previous classes, access resources and submit weekly assignments.",
     highlights: [
       "A classical, engaging, flexible and supplementary online programme",
       "All classes are held on Zoom",

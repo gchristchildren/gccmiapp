@@ -5,6 +5,7 @@ import { VolunteerForm } from "@/components/VolunteerForm";
 import { Card, Container, PageHero, SectionHeading } from "@/components/ui";
 import { fmtDate } from "@/lib/format";
 import { createPublicClient } from "@/lib/supabase/public";
+import { RichText } from "@/components/RichText";
 
 export const metadata = pageMeta({
   title: "Volunteer With a Children’s Charity",
@@ -34,7 +35,7 @@ export default async function Volunteer() {
                 <Card key={o.id} className="p-5 text-sm">
                   <p className="text-base font-bold">{o.title}</p>
                   {o.starts_on && <p className="text-xs text-muted">{fmtDate(o.starts_on)}</p>}
-                  {o.description && <p className="mt-2 text-muted">{o.description}</p>}
+                  {o.description && <div className="mt-2 text-muted"><RichText text={o.description} /></div>}
                   {!!o.skills.length && <p className="mt-2 text-xs text-muted">Skills: {o.skills.join(", ")}</p>}
                 </Card>
               ))}

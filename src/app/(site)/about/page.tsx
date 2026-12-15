@@ -52,7 +52,7 @@ export default function About() {
               </ButtonLink>
             </div>
           </div>
-          <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
+          <div className="self-start overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
             <iframe
               src={site.aboutVideo}
               title="About GCCMI"

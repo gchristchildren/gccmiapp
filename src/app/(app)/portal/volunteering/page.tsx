@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/auth";
 import { volunteerSkills } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
 import { saveMySkills, signUpForOpportunity, withdrawFromOpportunity } from "@/lib/actions/volunteering";
+import { RichText } from "@/components/RichText";
 
 export const metadata = { title: "Volunteering" };
 export const dynamic = "force-dynamic";
@@ -48,7 +49,7 @@ export default async function Volunteering() {
                 <p className="text-base font-bold">{o.title}</p>
                 {o.starts_on && <p className="text-xs text-muted">{fmtDate(o.starts_on)}</p>}
                 {matches(o) > 0 && <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand"><Sparkles className="size-3" /> Matches your skills</p>}
-                {o.description && <p className="mt-2 text-muted">{o.description}</p>}
+                {o.description && <div className="mt-2 text-muted"><RichText text={o.description} /></div>}
                 {!!o.skills.length && <p className="mt-2 text-xs text-muted">Skills needed: {o.skills.join(", ")}</p>}
               </div>
               <form action={signed.has(o.id) ? withdrawFromOpportunity : signUpForOpportunity}>
