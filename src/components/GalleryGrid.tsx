@@ -34,26 +34,34 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
 
   return (
     <>
-      <div className="columns-2 gap-3 sm:columns-3 lg:columns-4">
-        {photos.map((p, i) => (
-          <button
-            key={p.src}
-            type="button"
-            onClick={() => setOpen(i)}
-            aria-label={`Open photo ${i + 1} of ${photos.length}`}
-            className="group mb-3 block w-full overflow-hidden rounded-2xl border border-line bg-surface"
-          >
-            <Image
-              src={p.src}
-              alt="GCCMI Bible Club and community event photo"
-              width={p.w}
-              height={p.h}
-              sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
-              className="h-auto w-full transition duration-300 group-hover:scale-105"
-              loading={i < 6 ? "eager" : "lazy"}
-            />
-          </button>
-        ))}
+      {/* Even grid (not masonry) so every column ends on the same line. Landscape photos are 3:2 tiles,
+          portrait photos take two rows, and the first photo is a wide banner, so 31 photos fill 36 cells:
+          a complete rectangle at 2, 3 and 4 columns. */}
+      <div className="grid grid-flow-row-dense grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {photos.map((p, i) => {
+          const tall = p.h > p.w;
+          const wide = i === 0;
+          return (
+            <button
+              key={p.src}
+              type="button"
+              onClick={() => setOpen(i)}
+              aria-label={`Open photo ${i + 1} of ${photos.length}`}
+              className={`group relative block w-full overflow-hidden rounded-2xl border border-line bg-surface ${
+                wide ? "col-span-2 aspect-[3/1] sm:aspect-auto" : tall ? "row-span-2 aspect-[3/4]" : "aspect-[3/2]"
+              }`}
+            >
+              <Image
+                src={p.src}
+                alt="GCCMI Bible Club and community event photo"
+                fill
+                sizes={wide ? "(min-width:1024px) 50vw, (min-width:640px) 66vw, 100vw" : "(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"}
+                className={`object-cover transition duration-300 group-hover:scale-105 ${tall ? "object-top" : ""}`}
+                loading={i < 6 ? "eager" : "lazy"}
+              />
+            </button>
+          );
+        })}
       </div>
 
       {current && (
