@@ -148,8 +148,8 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
     "label": "PreTeens"
    },
    {
-    "src": "/instructors/42.jpg",
-    "w": 500,
+    "src": "/instructors/50.jpg",
+    "w": 560,
     "h": 700,
     "label": "PreTeens"
    }
