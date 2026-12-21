@@ -26,9 +26,9 @@ export function Inline({ text }: { text: string }) {
   return <>{nodes(parseInline(text))}</>;
 }
 
-export function RichText({ text }: { text: string }) {
+export function RichText({ text, compact = false }: { text: string; compact?: boolean }) {
   return (
-    <div className="space-y-5 leading-relaxed">
+    <div className={`${compact ? "space-y-3" : "space-y-5"} leading-relaxed`}>
       {parseBlocks(text).map((b, i) => {
         switch (b.t) {
           case "img":

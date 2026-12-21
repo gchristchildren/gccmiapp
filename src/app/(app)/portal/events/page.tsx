@@ -1,4 +1,6 @@
 import { ExternalLink, MapPin } from "lucide-react";
+import { RichText } from "@/components/RichText";
+import { eventTextToBlocks } from "@/lib/eventText";
 import Link from "next/link";
 import { Card } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
@@ -28,7 +30,7 @@ export default async function PortalEvents() {
               <span>{[e.venue, e.address].filter(Boolean).join(", ")}</span>
             </p>
           )}
-          {e.summary && <p className="mt-2 whitespace-pre-line">{e.summary}</p>}
+          {e.summary && <div className="mt-2"><RichText text={eventTextToBlocks(e.summary)} compact /></div>}
           {e.register_url && (
             <a href={e.register_url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand px-5 py-2 text-sm font-semibold text-brand-fg hover:opacity-90">
               Register <ExternalLink className="size-4" aria-hidden />

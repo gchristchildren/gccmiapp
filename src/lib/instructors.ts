@@ -5,10 +5,10 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
   "group": "Academy",
   "items": [
    {
-    "src": "/instructors/41.jpg",
+    "src": "/instructors/53.jpg",
     "w": 500,
     "h": 700,
-    "label": "Website"
+    "label": "Software"
    },
    {
     "src": "/instructors/02.jpg",

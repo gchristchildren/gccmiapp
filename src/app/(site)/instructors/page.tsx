@@ -3,6 +3,7 @@ import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { Container, PageHero, SectionHeading } from "@/components/ui";
 import { instructorGroups } from "@/lib/instructors";
+import { GalleryTabs } from "@/components/GalleryTabs";
 
 export const metadata = pageMeta({
   title: "Our Instructors and Team",
@@ -13,9 +14,10 @@ export const metadata = pageMeta({
 export default function Instructors() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: "Instructors", path: "/instructors" }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "Gallery", path: "/gallery" }, { name: "Instructors", path: "/instructors" }])} />
       <PageHero title="Our instructors" body="The teachers, leaders and mentors behind our Academy, Bible Club and Masterclass." />
       <Container className="space-y-16 py-14">
+        <GalleryTabs active="instructors" />
         {instructorGroups.map((g, gi) => (
           <section key={g.group}>
             <SectionHeading eyebrow={`${g.items.length} ${g.items.length === 1 ? "person" : "people"}`} title={g.group} />

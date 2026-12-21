@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { MediaGallery } from "@/components/MediaGallery";
+import { RichText } from "@/components/RichText";
 import { ButtonLink, Container, PageHero } from "@/components/ui";
 import { formatDate } from "@/lib/content";
+import { eventTextPreview, eventTextToBlocks } from "@/lib/eventText";
 import { toMediaItems } from "@/lib/media";
 import { abs, breadcrumbSchema, pageMeta } from "@/lib/seo";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const d = await load(slug);
   if (!d) return { title: "Event" };
   const first = d.items.find((m) => m.kind === "image");
-  const text = d.event.summary || `${d.event.title}, ${formatDate(d.event.starts_on)}${d.event.venue ? ` at ${d.event.venue}` : ""}.`;
+  const text = (d.event.summary && eventTextPreview(d.event.summary)) || `${d.event.title}, ${formatDate(d.event.starts_on)}${d.event.venue ? ` at ${d.event.venue}` : ""}.`;
   return pageMeta({
     title: d.event.title,
     description: text.length > 158 ? `${text.slice(0, 155).trimEnd()}...` : text,
@@ -51,7 +53,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
             "@context": "https://schema.org",
             "@type": "Event",
             name: event.title,
-            description: event.summary || undefined,
+            description: event.summary ? eventTextPreview(event.summary) : undefined,
             startDate: event.starts_on,
             eventStatus: "https://schema.org/EventScheduled",
             location: { "@type": "Place", name: event.venue || "To be confirmed", address: event.address || event.venue || "To be confirmed" },
@@ -61,7 +63,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
           },
         ]}
       />
-      <PageHero title={event.title} body={event.summary || undefined}>
+      <PageHero title={event.title}>
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
           <li className="flex items-center gap-2"><CalendarDays className="size-4" />{formatDate(event.starts_on)}</li>
           {event.time_label && <li className="flex items-center gap-2"><Clock className="size-4" />{event.time_label}</li>}
@@ -74,10 +76,15 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
           {!past && event.register_url && <ButtonLink href={event.register_url} external>Register</ButtonLink>}
           {event.venue && <ButtonLink href={map} variant="secondary" external>Map</ButtonLink>}
         </div>
+        {event.summary && (
+          <article className="max-w-3xl">
+            <RichText text={eventTextToBlocks(event.summary)} compact />
+          </article>
+        )}
         {items.length ? (
           <MediaGallery items={items} eventTitle={event.title} />
         ) : (
-          <p className="text-muted">{past ? "Photos and videos from this event will be added soon." : <>More details will be added here. <Link href="/events" className="font-medium text-brand">See all events</Link>.</>}</p>
+          <p className="text-muted">{past ? "Photos and videos from this event will be added soon." : event.summary ? <>Photos and videos will be added after the event.</> : <>More details will be added here. <Link href="/events" className="font-medium text-brand">See all events</Link>.</>}</p>
         )}
       </Container>
     </>

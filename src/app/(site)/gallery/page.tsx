@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 import { GalleryGrid } from "@/components/GalleryGrid";
+import { GalleryTabs } from "@/components/GalleryTabs";
 import { Container, PageHero } from "@/components/ui";
 import { galleryPhotos } from "@/lib/gallery";
 
@@ -14,9 +15,12 @@ export default function Gallery() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Gallery", path: "/gallery" }])} />
-      <PageHero title="Gallery" body="Moments from GCCMI events, Bible Club and outreach." />
+      <PageHero title="Gallery" body="Moments from GCCMI events, Bible Club and outreach, and the instructors who teach our children." />
       <Container className="py-12">
-        <GalleryGrid photos={galleryPhotos} />
+        <GalleryTabs active="photos" />
+        <div className="mt-8">
+          <GalleryGrid photos={galleryPhotos} />
+        </div>
       </Container>
     </>
   );

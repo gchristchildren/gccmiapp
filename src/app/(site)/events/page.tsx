@@ -5,6 +5,7 @@ import { EventCard } from "@/components/EventCard";
 import { Container, PageHero, SectionHeading } from "@/components/ui";
 import { eventCategories, splitEvents, type EventCategory } from "@/lib/content";
 import { fetchPublicEvents } from "@/lib/events";
+import { eventTextPreview } from "@/lib/eventText";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata = pageMeta({
@@ -41,7 +42,7 @@ export default async function Events({ searchParams }: { searchParams: Promise<{
             "@context": "https://schema.org",
             "@type": "Event",
             name: e.title,
-            description: e.summary || undefined,
+            description: e.summary ? eventTextPreview(e.summary) : undefined,
             startDate: e.date,
             eventStatus: "https://schema.org/EventScheduled",
             eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
