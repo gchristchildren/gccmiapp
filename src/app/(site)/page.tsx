@@ -146,7 +146,7 @@ export default async function Home() {
               <SectionHeading eyebrow="We are GCCMI" title="A non-profit charitable trust serving children and parents" />
               <p className="mt-4 max-w-xl text-muted">
                 We are a non-profit making charitable trust that has successfully grown over the past few years, supported
-                by the Joy King Foundation and by some of our parents who believe in us.
+                by Aunty Joy and by some of our parents who believe in us.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <ButtonLink href={site.donateUrl} external>
