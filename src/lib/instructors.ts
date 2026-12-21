@@ -23,10 +23,10 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
     "label": "Web Design"
    },
    {
-    "src": "/instructors/04.jpg",
-    "w": 583,
+    "src": "/instructors/43.jpg",
+    "w": 500,
     "h": 700,
-    "label": "Cooking"
+    "label": "Mathematics"
    },
    {
     "src": "/instructors/01.jpg",
@@ -41,9 +41,9 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
     "label": "Coding"
    },
    {
-    "src": "/instructors/07.jpg",
-    "w": 699,
-    "h": 481,
+    "src": "/instructors/45.jpg",
+    "w": 500,
+    "h": 700,
     "label": "Microsoft Package"
    },
    {
@@ -183,8 +183,8 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
     "label": "MasterClass"
    },
    {
-    "src": "/instructors/29.jpg",
-    "w": 466,
+    "src": "/instructors/44.jpg",
+    "w": 500,
     "h": 700,
     "label": "MasterClass"
    },
