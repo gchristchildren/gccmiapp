@@ -171,9 +171,9 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
     "label": "MasterClass"
    },
    {
-    "src": "/instructors/27.jpg",
-    "w": 700,
-    "h": 548,
+    "src": "/instructors/48.jpg",
+    "w": 493,
+    "h": 617,
     "label": "MasterClass"
    },
    {
