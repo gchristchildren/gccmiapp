@@ -236,12 +236,6 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
   "group": "Mentors",
   "items": [
    {
-    "src": "/instructors/37.jpg",
-    "w": 700,
-    "h": 622,
-    "label": "Mentor"
-   },
-   {
     "src": "/instructors/38.jpg",
     "w": 700,
     "h": 675,
@@ -257,6 +251,12 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
     "src": "/instructors/40.jpg",
     "w": 526,
     "h": 700,
+    "label": "Mentor"
+   },
+   {
+    "src": "/instructors/37.jpg",
+    "w": 700,
+    "h": 622,
     "label": "Mentor"
    }
   ]
