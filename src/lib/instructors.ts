@@ -47,8 +47,8 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
     "label": "Microsoft Package"
    },
    {
-    "src": "/instructors/08.jpg",
-    "w": 592,
+    "src": "/instructors/46.jpg",
+    "w": 500,
     "h": 700,
     "label": "Diction"
    },
