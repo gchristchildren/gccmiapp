@@ -5,10 +5,10 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
   "group": "Academy",
   "items": [
    {
-    "src": "/instructors/01.jpg",
-    "w": 502,
+    "src": "/instructors/41.jpg",
+    "w": 500,
     "h": 700,
-    "label": "Music"
+    "label": "Website"
    },
    {
     "src": "/instructors/02.jpg",
@@ -29,10 +29,10 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
     "label": "Cooking"
    },
    {
-    "src": "/instructors/05.jpg",
-    "w": 700,
-    "h": 586,
-    "label": "Mathematics"
+    "src": "/instructors/01.jpg",
+    "w": 502,
+    "h": 700,
+    "label": "Music"
    },
    {
     "src": "/instructors/06.jpg",
