@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cancelEventRegistration, registerForEvent } from "@/lib/actions/events";
 import { formatDate, type GccEvent } from "@/lib/content";
 import { eventTextPreview } from "@/lib/eventText";
+import { CoverImage } from "@/components/CoverImage";
 
 type Props = {
   event: GccEvent;
@@ -10,19 +11,20 @@ type Props = {
   /** Registration state for the signed-in user. Omit on public/cached pages to show a "Details" link. */
   registered?: boolean;
   compact?: boolean;
+  /** Admin preview: looks the same, but nothing can be clicked. */
+  preview?: boolean;
 };
 
 /** Event shown as a blog-style card: cover picture, date, title, a short preview and "Read more". */
-export function EventCard({ event, past = false, registered = false, compact = false }: Props) {
+export function EventCard({ event, past = false, registered = false, compact = false, preview = false }: Props) {
   const href = `/events/${event.slug}`;
   const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${event.venue} ${event.address}`)}`;
   const btn = "rounded-full px-4 py-2 text-sm font-semibold transition";
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
+    <article inert={preview || undefined} className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
       <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-brand-soft" aria-label={event.title}>
         {event.cover ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={event.cover} alt="" loading="lazy" className="size-full object-cover object-top transition duration-500 group-hover:scale-105" />
+          <CoverImage src={event.cover} alt="" className="size-full" />
         ) : (
           <div className="flex size-full items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}

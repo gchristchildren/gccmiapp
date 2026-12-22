@@ -1,12 +1,12 @@
 "use client";
 
-import { Film, ImageIcon, Link2, Trash2 } from "lucide-react";
+import { Film, ImageIcon, Link2, Star, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { embedSrc, MEDIA_BUCKET, mediaUrl, resizeImage } from "@/lib/media";
 
-export type AdminMedia = { id: string; kind: "image" | "video" | "embed"; path: string | null; thumb_path: string | null; embed_url: string | null; caption: string | null };
+export type AdminMedia = { id: string; kind: "image" | "video" | "embed"; path: string | null; thumb_path: string | null; embed_url: string | null; caption: string | null; created_at: string };
 
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const VIDEO_TYPES = ["video/mp4", "video/webm", "video/quicktime"];
@@ -83,6 +83,17 @@ export function EventMediaManager({ eventId, items }: { eventId: string; items: 
     await createClient().from("event_media").update({ caption: caption.trim().slice(0, 300) || null }).eq("id", id);
   }
 
+  // The cover is simply the first photo, so choosing a cover moves that photo to the front.
+  const coverId = items.find((m) => m.kind === "image")?.id;
+  async function makeCover(m: AdminMedia) {
+    setBusy(true);
+    const earliest = Math.min(...items.map((i) => Date.parse(i.created_at)));
+    const { error } = await createClient().from("event_media").update({ created_at: new Date(earliest - 1000).toISOString() }).eq("id", m.id);
+    setBusy(false);
+    setMsg(error ? { kind: "error", text: "Could not change the cover. Please try again." } : { kind: "ok", text: "Cover picture changed." });
+    router.refresh();
+  }
+
   async function remove(m: AdminMedia) {
     if (!window.confirm("Remove this from the event?")) return;
     const supabase = createClient();
@@ -118,16 +129,24 @@ export function EventMediaManager({ eventId, items }: { eventId: string; items: 
         <ul className="grid gap-3 sm:grid-cols-2">
           {items.map((m) => (
             <li key={m.id} className="flex gap-3 rounded-2xl bg-surface-2 p-3 text-sm">
-              <div className="grid h-20 w-28 shrink-0 place-items-center overflow-hidden rounded-xl bg-bg text-muted">
+              <div className={`grid h-20 w-28 shrink-0 place-items-center overflow-hidden rounded-xl bg-bg text-muted ${m.id === coverId ? "ring-2 ring-brand" : ""}`}>
                 {m.kind === "image" && m.thumb_path ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={mediaUrl(m.thumb_path)} alt="" className="size-full object-cover" />
                 ) : m.kind === "image" ? <ImageIcon className="size-6" /> : <Film className="size-6" />}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold text-brand">{m.kind === "image" ? "Photo" : m.kind === "video" ? "Video" : "Video link"}</p>
+                <p className="flex items-center gap-2 text-xs font-semibold text-brand">
+                  {m.kind === "image" ? "Photo" : m.kind === "video" ? "Video" : "Video link"}
+                  {m.id === coverId && <span className="inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[11px] text-brand-fg"><Star className="size-3 fill-current" /> Cover</span>}
+                </p>
                 <input defaultValue={m.caption ?? ""} maxLength={300} placeholder="Caption (optional)" aria-label="Caption" onBlur={(e) => saveCaption(m.id, e.target.value)} className="mt-1 w-full rounded-xl border border-line bg-bg px-3 py-1.5 text-sm" />
-                <button type="button" onClick={() => remove(m)} className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:underline"><Trash2 className="size-3.5" /> Remove</button>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                  {m.kind === "image" && m.id !== coverId && (
+                    <button type="button" disabled={busy} onClick={() => makeCover(m)} className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline disabled:opacity-50"><Star className="size-3.5" /> Set as cover</button>
+                  )}
+                  <button type="button" onClick={() => remove(m)} className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:underline"><Trash2 className="size-3.5" /> Remove</button>
+                </div>
               </div>
             </li>
           ))}
