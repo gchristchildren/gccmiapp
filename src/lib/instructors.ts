@@ -148,9 +148,9 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
     "label": "Kids"
    },
    {
-    "src": "/instructors/23.jpg",
-    "w": 214,
-    "h": 214,
+    "src": "/instructors/55.jpg",
+    "w": 560,
+    "h": 700,
     "label": "PreTeens"
    },
    {
