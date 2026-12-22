@@ -35,9 +35,9 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
     "label": "Music"
    },
    {
-    "src": "/instructors/06.jpg",
-    "w": 275,
-    "h": 282,
+    "src": "/instructors/56.jpg",
+    "w": 560,
+    "h": 700,
     "label": "Coding"
    },
    {
