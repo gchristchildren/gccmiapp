@@ -44,7 +44,7 @@ export default async function EditEvent({ params, searchParams }: { params: Prom
       </Card>
       <Card>
         <h2 className="mb-1 font-bold">Photos and videos</h2>
-        <p className="mb-4 text-sm text-muted">Shown on the event&apos;s page once it is visible. Visitors can open each photo and play each video.</p>
+        <p className="mb-4 text-sm text-muted">The <strong>first photo</strong> is the event&apos;s cover picture (shown on the event card and at the top of its page). All photos and videos show on the event&apos;s page, where visitors can open each photo and play each video.</p>
         <EventMediaManager eventId={event.id} items={media ?? []} />
       </Card>
     </div>

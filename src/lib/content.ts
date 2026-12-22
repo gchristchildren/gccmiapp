@@ -45,6 +45,8 @@ export type GccEvent = {
   summary: string;
   registerUrl?: string;
   mediaCount?: number;
+  /** First photo added to the event (its cover picture), if any. */
+  cover?: string;
 };
 
 export const coreValues = ["Excellence", "Integrity", "Social Responsibility", "Trustworthiness", "Commitment", "Passion"];

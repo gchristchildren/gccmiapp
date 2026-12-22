@@ -9,6 +9,26 @@ function isCapsHeading(line: string): boolean {
   return letters.length >= 6 && letters === letters.toUpperCase() && !line.includes("**");
 }
 
+/** WhatsApp-style *bold* (one star each side) becomes **bold**. */
+const whatsappBold = (line: string) => line.replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![*\w])/g, "$1**$2**");
+
+/**
+ * A short line on its own, with no full stop, colon or comma, that comes before a longer paragraph
+ * (e.g. "A Call for Partnership") reads as a subheading, like in a blog post.
+ */
+function isTitleLine(line: string, next: string | undefined): boolean {
+  if (!next || next.startsWith("- ") || /^\d+\.\s/.test(next)) return false;
+  const plain = line.replace(/\*\*/g, "");
+  return (
+    plain.length <= 60 &&
+    plain.split(/\s+/).length <= 9 &&
+    /^[\p{L}\p{Extended_Pictographic}]/u.test(plain) &&
+    !/[.,;:!?…"”)]$/.test(plain) &&
+    !/[:@]|https?:/.test(plain) &&
+    next.length > plain.length
+  );
+}
+
 /** Keeps each typed line on its own line; runs of "- " (or "1. ") lines become one list. */
 export function eventTextToBlocks(text: string): string {
   const lines = text.replace(/\r\n?/g, "\n").split("\n").map((l) => l.trim());
@@ -18,22 +38,23 @@ export function eventTextToBlocks(text: string): string {
     if (list.length) blocks.push(list.join("\n"));
     list = [];
   };
-  for (const raw of lines) {
+  lines.forEach((raw, idx) => {
     if (!raw) {
       flush();
-      continue;
+      return;
     }
     // "•" and "* " bullets are shown the same as "- ".
-    const line = raw.replace(/^[•*]\s+/, "- ");
+    const line = whatsappBold(raw.replace(/^[•*]\s+/, "- "));
     const kind = line.startsWith("- ") ? "ul" : /^\d+\.\s+/.test(line) ? "ol" : null;
     if (kind && (!list.length || (list[0].startsWith("- ") ? "ul" : "ol") === kind)) {
       list.push(line);
-      continue;
+      return;
     }
     flush();
+    const next = lines.slice(idx + 1).find(Boolean);
     if (kind) list.push(line);
-    else blocks.push(isCapsHeading(line) ? `### ${line}` : line);
-  }
+    else blocks.push(isCapsHeading(line) || isTitleLine(line, next) ? `### ${line.replace(/^\*\*(.*)\*\*$/, "$1")}` : line);
+  });
   flush();
   return blocks.join("\n\n");
 }
@@ -44,6 +65,7 @@ export function eventTextPreview(text: string): string {
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/\*\*|\+\+|~~/g, "")
+    .replace(/(^|[\s(])[*_](\S[^*_\n]*?\S|\S)[*_](?=[\s.,!?:;)'’]|$)/gm, "$1$2")
     .replace(/^\s*(?:[-•*]|#{2,3})\s+/gm, "")
     .replace(/\s+/g, " ")
     .trim();
