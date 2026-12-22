@@ -31,7 +31,7 @@ export function EventCard({ event, past = false, registered = false, compact = f
             <img src="/brand/gccmi-logo.png" alt="" className="h-20 w-auto opacity-80" />
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-surface/95 px-3 py-1 text-xs font-semibold text-brand shadow-sm">{event.category}</span>
+        <span className="absolute left-3 top-3 rounded-full bg-surface/95 px-3 py-1 text-xs font-semibold text-brand shadow-sm">{event.label || event.category}</span>
       </Link>
 
       <div className="flex flex-1 flex-col p-5">

@@ -15,6 +15,7 @@ export type ArticleEvent = {
   address: string;
   summary: string;
   register_url: string | null;
+  label?: string | null;
 };
 
 const wrap = "mx-auto w-full px-4 sm:px-6";
@@ -34,7 +35,7 @@ export function EventArticle({ event, cover, past }: { event: ArticleEvent; cove
       <div className={`${wrap} max-w-3xl pt-10 sm:pt-14`}>
         <Link href="/events" className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-brand"><ArrowLeft className="size-4" /> All events</Link>
         <div className="mt-6 flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-brand-soft px-3 py-1 text-brand">{event.category}</span>
+          <span className="rounded-full bg-brand-soft px-3 py-1 text-brand">{event.label || event.category}</span>
           <span className="rounded-full border border-line px-3 py-1 text-muted">{past ? "Past event" : "Upcoming event"}</span>
         </div>
         <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{event.title || "Event title"}</h1>

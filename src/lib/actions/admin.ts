@@ -117,6 +117,7 @@ export async function createEvent(f: FormData) {
     address: text(f, "address"),
     summary: text(f, "summary"),
     register_url: text(f, "register_url") || null,
+    label: text(f, "label").slice(0, 40) || null,
     audience_rule: rule,
   });
   if (error) fail("/admin/events", "Could not save the event (check the category and that it isn't a duplicate).");
@@ -146,6 +147,7 @@ export async function updateEvent(_prev: EventState, f: FormData): Promise<Event
     address: text(f, "address"),
     summary: text(f, "summary"),
     register_url: register || null,
+    label: text(f, "label").slice(0, 40) || null,
     audience_rule: ruleFromForm(f),
     published: f.get("published") === "on",
   }).eq("id", text(f, "id")).select("id");

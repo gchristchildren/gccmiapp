@@ -30,5 +30,6 @@ export async function fetchPublicEvents(): Promise<GccEvent[]> {
     registerUrl: e.register_url ?? undefined,
     mediaCount: counts.get(e.id) ?? 0,
     cover: covers.get(e.id),
+    label: e.label ?? undefined,
   }));
 }

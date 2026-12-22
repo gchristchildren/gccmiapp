@@ -31,6 +31,7 @@ export default async function AdminEvents({ searchParams }: { searchParams: Prom
           <label className="text-sm font-medium">Category
             <select name="category" className={input}>{eventCategories.map((c) => <option key={c}>{c}</option>)}</select>
           </label>
+          <label className="text-sm font-medium">Label on the picture (optional)<input name="label" maxLength={40} placeholder="e.g. Birthday Outreach" className={input} /><span className="mt-1 block text-xs font-normal text-muted">Leave empty to show the category.</span></label>
           <label className="text-sm font-medium">Date<input name="starts_on" type="date" required className={input} /></label>
           <label className="text-sm font-medium">Time<input name="time_label" placeholder="10:00 – 12:00" className={input} /></label>
           <label className="text-sm font-medium">Venue<input name="venue" className={input} /></label>

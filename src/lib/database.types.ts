@@ -157,6 +157,7 @@ export type Database = {
           address: string;
           summary: string;
           register_url: string | null;
+          label: string | null;
           audience_rule: Json | null;
           published: boolean;
           created_at: string;
@@ -172,6 +173,7 @@ export type Database = {
           address?: string;
           summary?: string;
           register_url?: string | null;
+          label?: string | null;
           audience_rule?: Json | null;
           published?: boolean;
           created_at?: string;

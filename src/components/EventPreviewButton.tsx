@@ -40,6 +40,7 @@ export function EventPreviewButton({ cover = null }: { cover?: Cover }) {
       address: get("address"),
       summary: String(f.get("summary") ?? ""),
       register_url: get("register_url") || null,
+      label: get("label") || null,
     });
   }
 
@@ -79,6 +80,7 @@ export function EventPreviewButton({ cover = null }: { cover?: Cover }) {
                   summary: data.summary,
                   registerUrl: data.register_url ?? undefined,
                   cover: cover?.thumb ?? cover?.src,
+                  label: data.label ?? undefined,
                 }}
               />
             </div>

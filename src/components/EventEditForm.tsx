@@ -7,7 +7,7 @@ import { EventPreviewButton } from "@/components/EventPreviewButton";
 import type { AudienceRule } from "@/lib/audience";
 import { eventCategories } from "@/lib/content";
 
-type Event = { id: string; title: string; category: string; starts_on: string; time_label: string; venue: string; address: string; summary: string; register_url: string | null; published: boolean };
+type Event = { id: string; title: string; category: string; starts_on: string; time_label: string; venue: string; address: string; summary: string; register_url: string | null; label: string | null; published: boolean };
 
 /** Edit form for one event. Errors show here; a successful save reloads the page with a confirmation. */
 export function EventEditForm({ event, rule, cover }: { event: Event; rule: AudienceRule | null; cover?: { src: string; thumb: string | null; caption: string | null } | null }) {
@@ -23,6 +23,7 @@ export function EventEditForm({ event, rule, cover }: { event: Event; rule: Audi
       <label className="text-sm font-medium">Category
         <select name="category" defaultValue={event.category} className={input}>{eventCategories.map((c) => <option key={c}>{c}</option>)}</select>
       </label>
+      <label className="text-sm font-medium">Label on the picture (optional)<input name="label" maxLength={40} defaultValue={event.label ?? ""} placeholder="e.g. Birthday Outreach" className={input} /><span className="mt-1 block text-xs font-normal text-muted">Leave empty to show the category.</span></label>
       <label className="text-sm font-medium">Date<input name="starts_on" type="date" required defaultValue={event.starts_on} className={input} /></label>
       <label className="text-sm font-medium">Time<input name="time_label" defaultValue={event.time_label} placeholder="10:00 – 12:00" className={input} /></label>
       <label className="text-sm font-medium">Venue<input name="venue" defaultValue={event.venue} className={input} /></label>
