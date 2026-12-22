@@ -29,21 +29,9 @@ function isTitleLine(line: string, next: string | undefined): boolean {
   );
 }
 
-/**
- * Emojis are left out when a post is shown (the owner felt they made posts look childish). The saved text is
- * untouched. Keycaps like "1️⃣" become "1."; ©, ® and ™ are kept.
- */
-export function stripEmoji(line: string): string {
-  return line
-    .replace(/(\d)️?⃣/gu, "$1.")
-    .replace(/(?![©®™])[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}️‍⃣]/gu, "")
-    .replace(/[ \t]{2,}/g, " ")
-    .trim();
-}
-
 /** Keeps each typed line on its own line; runs of "- " (or "1. ") lines become one list. */
 export function eventTextToBlocks(text: string): string {
-  const lines = text.replace(/\r\n?/g, "\n").split("\n").map(stripEmoji);
+  const lines = text.replace(/\r\n?/g, "\n").split("\n").map((l) => l.trim());
   const blocks: string[] = [];
   let list: string[] = [];
   const flush = () => {
@@ -80,9 +68,6 @@ export function eventTextToBlocks(text: string): string {
 /** Plain one-paragraph preview: formatting marks removed, links reduced to their text. */
 export function eventTextPreview(text: string): string {
   return text
-    .split("\n")
-    .map(stripEmoji)
-    .join("\n")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/\*\*|\+\+|~~/g, "")
