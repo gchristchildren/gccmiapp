@@ -21,9 +21,10 @@ export default function Instructors() {
         {instructorGroups.map((g, gi) => (
           <section key={g.group}>
             <SectionHeading eyebrow={`${g.items.length} ${g.items.length === 1 ? "person" : "people"}`} title={g.group} />
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {/* Rows of 2 / 3 / 4; an unfinished last row is centred so the section stays balanced. */}
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
               {g.items.map((it, i) => (
-                <figure key={it.src} className="overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
+                <figure key={it.src} className="w-[calc(50%-0.5rem)] overflow-hidden rounded-3xl sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)] border border-line bg-surface shadow-card">
                   <div className="relative aspect-[4/5] bg-brand-soft">
                     <Image
                       src={it.src}
