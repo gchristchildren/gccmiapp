@@ -41,6 +41,12 @@ export const instructorGroups: { group: string; items: { src: string; w: number;
     "label": "Coding"
    },
    {
+    "src": "/instructors/54.jpg",
+    "w": 560,
+    "h": 700,
+    "label": "Animator"
+   },
+   {
     "src": "/instructors/52.jpg",
     "w": 560,
     "h": 700,
