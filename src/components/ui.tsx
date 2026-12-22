@@ -73,11 +73,18 @@ export function Card({ children, className = "" }: { children: React.ReactNode; 
 }
 
 /** Photo behind a section, with a dark green layer over it so white text stays readable. Parent must be `relative overflow-hidden`. */
-export function PhotoBackdrop({ src, priority, position = "center" }: { src: string; priority?: boolean; position?: string }) {
+export function PhotoBackdrop({ src, priority, position = "center", soft = false }: { src: string; priority?: boolean; position?: string; soft?: boolean }) {
   return (
     <>
       <Image src={src} alt="" fill priority={priority} sizes="100vw" className="object-cover" style={{ objectPosition: position }} />
-      <div className="absolute inset-0 bg-[#0b2415]/70" aria-hidden="true" />
+      {soft ? (
+        // Page headers: dark only behind the words (left, and bottom on phones) so the photo itself stays clear.
+        <>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b2415]/90 via-[#0b2415]/45 to-[#0b2415]/10 sm:bg-gradient-to-r sm:from-[#0b2415]/85 sm:via-[#0b2415]/45 sm:to-transparent" aria-hidden="true" />
+        </>
+      ) : (
+        <div className="absolute inset-0 bg-[#0b2415]/70" aria-hidden="true" />
+      )}
     </>
   );
 }
@@ -85,9 +92,9 @@ export function PhotoBackdrop({ src, priority, position = "center" }: { src: str
 export function PageHero({ title, body, children, image, position }: { title: string; body?: string; children?: React.ReactNode; image?: string; position?: string }) {
   return (
     <section className={`relative overflow-hidden border-b border-line ${image ? "isolate bg-[#0b2415]" : "hero-bg"}`}>
-      {image && <PhotoBackdrop src={image} priority position={position} />}
-      <Container className="relative py-14 sm:py-20">
-        <h1 className={`max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl ${image ? "text-white" : ""}`}>{title}</h1>
+      {image && <PhotoBackdrop src={image} priority position={position} soft />}
+      <Container className={`relative ${image ? "flex min-h-[380px] flex-col justify-end pb-12 pt-28 sm:min-h-[460px] sm:pb-16 lg:min-h-[520px]" : "py-14 sm:py-20"}`}>
+        <h1 className={`max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl ${image ? "text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]" : ""}`}>{title}</h1>
         {body && <p className={`mt-4 max-w-2xl text-lg ${image ? "text-white/85" : "text-muted"}`}>{body}</p>}
         {children}
       </Container>

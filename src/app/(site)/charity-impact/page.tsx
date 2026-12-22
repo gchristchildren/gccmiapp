@@ -17,6 +17,7 @@ export default function CharityImpact() {
       <JsonLd data={breadcrumbSchema([{ name: "Charity impact", path: "/charity-impact" }])} />
       <PageHero
         image="/photos/pic-11.jpg"
+        position="center 45%"
         title="See the difference your support makes"
         body="Community projects, school support, food donations, outreach and volunteering."
       >
